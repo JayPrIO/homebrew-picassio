@@ -5,13 +5,17 @@ cask "picassio" do
   url "https://github.com/JayPrIO/picassio-app/releases/download/#{version}/Picassio-#{version}.zip"
   name "Picassio"
   desc "Photo viewer and editor in the spirit of Picasa"
-  homepage "https://jayprio.github.io/picassio-app/"
+  homepage "https://picassio.apps.jaypr.io/"
 
   livecheck do
     url :url
     strategy :github_latest
   end
 
+  conflicts_with cask: [
+    "jayprio/picassio/picassio@beta",
+    "jayprio/picassio/picassio@canary",
+  ]
   depends_on macos: :sequoia
 
   app "Picassio.app"
