@@ -18,9 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # to commit the new versions
+      contents: read
+    # The branch rules only let the code owner and this repository's deploy key
+    # push to master. The key is a secret of this environment, which GitHub keeps
+    # from every branch but master.
+    environment:
+      name: updater
+      deployment: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
       - run: ./update.sh
         env:
           GH_TOKEN: ${{ github.token }}
