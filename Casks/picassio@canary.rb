@@ -1,6 +1,6 @@
 cask "picassio@canary" do
-  version "1.0.0"
-  sha256 "269c29cb14e42672cfefa305351b4023d8448b567cc8a804519eb6d0af552007"
+  version "1.0.1-stable.3"
+  sha256 "24a769821306b6836bfa366ff4a8c553bc7d7b17735eeebf9409fe9dffd69932"
 
   url "https://github.com/JayPrIO/picassio-app/releases/download/#{version}/Picassio-#{version}.zip"
   name "Picassio"
