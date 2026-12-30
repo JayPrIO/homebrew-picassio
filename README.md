@@ -56,3 +56,4 @@ brew uninstall --zap --cask picassio
 
 The **Update casks** workflow checks for new versions every hour and fills in each version and checksum. GitHub pauses it after 60 days without a commit here. To turn it back on, open **Actions > Update casks** and click **Enable workflow**.
 </details>
+
