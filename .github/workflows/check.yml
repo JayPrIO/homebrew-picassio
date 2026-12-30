@@ -33,8 +33,14 @@ jobs:
           cp -R . "$tap"
           brew trust jayprio/picassio
 
+      # Homebrew's rules for shell scripts are about its own taste, so update.sh
+      # gets the usual ones.
       - name: Check the style
-        run: brew style jayprio/picassio
+        run: |
+          tap="$(brew --repository)/Library/Taps/jayprio/homebrew-picassio"
+          brew style "$tap"/Casks/*.rb "$tap"/.github/workflows/*.yml
+          brew install --quiet shellcheck
+          shellcheck update.sh
 
       # Installing also compares the download with its checksum.
       - name: Check, install and remove each cask
