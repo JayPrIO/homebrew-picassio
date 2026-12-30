@@ -1,0 +1,48 @@
+name: Check
+
+# Checks every pull request. The branch rules need this to pass before a merge.
+on:
+  pull_request:
+
+# The job asks for what it needs.
+permissions: {}
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  casks:
+    name: Check casks
+    runs-on: macos-26
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      HOMEBREW_NO_ENV_HINTS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Use this copy of the tap
+        run: |
+          brew update --quiet
+          tap="$(brew --repository)/Library/Taps/jayprio/homebrew-picassio"
+          mkdir -p "$(dirname "$tap")"
+          cp -R . "$tap"
+          brew trust jayprio/picassio
+
+      - name: Check the style
+        run: brew style jayprio/picassio
+
+      # Installing also compares the download with its checksum.
+      - name: Check, install and remove each cask
+        run: |
+          for file in Casks/*.rb; do
+            cask="jayprio/picassio/$(basename "$file" .rb)"
+            echo "== $cask"
+            brew audit --cask --strict "$cask"
+            brew install --cask "$cask"
+            brew uninstall --cask "$cask"
+          done
